@@ -17,7 +17,7 @@ do
 	    --query 'Instances[0].InstanceId' \
 	    --output text)
 
-echo "$instance ID: $instance_id"
+echo "$instance Instance ID: $instance_id"
 
 if [ $instance != "frontend" ]; then
 	IP=$( aws ec2 describe-instances --instance-ids $instance_id \
@@ -48,4 +48,5 @@ aws route53 chnage-resource-record-sets \
 		}
 	]
 }'
+ech "Updated R53 record for $instance"
 done
