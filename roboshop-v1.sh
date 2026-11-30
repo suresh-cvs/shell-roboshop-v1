@@ -49,5 +49,5 @@ aws route53 chnage-resource-record-sets \
 	]
 }'
 
-echo "Updated R53 record for $instance"
 done
+echo "Updated R53 record for $instance"
