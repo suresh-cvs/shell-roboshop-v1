@@ -33,7 +33,7 @@ fi
 
 # update R53 record
 
-aws route53 chnage-resource-record-sets \
+aws route53 change-resource-record-sets \
 --hosted-zone-id $hosted_zone_id \
 --chnge-batch '{
 	"Changes": [
@@ -48,5 +48,5 @@ aws route53 chnage-resource-record-sets \
 		}
 	]
 }'
-ech "Updated R53 record for $instance"
+echo "Updated R53 record for $instance"
 done
