@@ -40,7 +40,7 @@ aws route53 chnage-resource-record-sets \
 		{
 			"Action": "UPSERT",
 			"ResourceRecordSet": {
-			"Name": "'$r53_record"',
+			"Name": "'$r53_record'",
 			"Type": "A",
 			"TTL": 1,
 			"ResourceRecords": [{"Value": "'$IP'"}]
@@ -48,5 +48,4 @@ aws route53 chnage-resource-record-sets \
 		}
 	]
 }'
-
 done
