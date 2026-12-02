@@ -3,10 +3,10 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
-R="e[31m"
-G="e[32m"
-Y="e[33m"
-N="e[0m"
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
 
 if [ $user_id -ne 0 ]; then
 echo "Run the script as root user, Please run the script as root user....."
@@ -27,19 +27,19 @@ validate(){
 }
 
 cp mongo.repo /etc/yum.repos.d/mongo.repo
-validatea $? "Adding MongoDB repo"
+validate $? "Adding MongoDB repo"
 
-dnf install mongodb-org -y
+dnf install mongodb-org -y &>> $logs_file
 validate $? "Installing MongoDB"
 
-systemctl enable mongod
-systemctl start mongod
+systemctl enable mongod &>> $logs_file
+systemctl start mongod &>> $logs_file
 validate $? "Enable and Starting MongoDB"
 
 sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
 validate $? "Updating Remote connection in MongoDB config file"
 
-systemctl restart mongod
+systemctl restart mongod &>> $logs_file
 validate $? "Restarting MongoDB service"
 
 
