@@ -41,6 +41,8 @@ systemctl enable redis &>> $logs_file
 systemctl start redis
 validate $? "Enable and Starting Redis"
 
+netstat -lntp | tee -a $logs_file
+
 
 
 
