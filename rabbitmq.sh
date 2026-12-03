@@ -39,7 +39,7 @@ systemctl enable rabbitmq-server &>> $logs_file
 systemctl start rabbitmq-server &>> $logs_file
 validate $? "Enable and Starting RabbitMQ server"
 
-rebbitmqctl list_users | grep -qw "roboshop" &>> $logs_file
+sudo rabbitmqctl list_users | grep -qw  "roboshop"
 if [ $? -ne 0 ]; then
 rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
 validate $? "Creating RabbitMQ user for Roboshop"
