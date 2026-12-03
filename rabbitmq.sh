@@ -47,6 +47,6 @@ else
 echo -e "$(timestamp) [INFO] RabbitMQ user for Roboshop already exists..${Y}SKIPPING${N}" | tee -a $logs_file
 fi
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*" &>> $logs_file
-validate $? "Creating RabbitMQ user for Roboshop"
+validate $? "Setting permissions forRabbitMQ user for Roboshop"
 
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
