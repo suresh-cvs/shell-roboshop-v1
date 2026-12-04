@@ -3,6 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
+domain_name="devopssuresh.shop"
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -41,6 +42,27 @@ validate $? "Creating Roboshop system user"
 else
 echo -e "System User roboshop already exists..${Y}SKIPPING${N}"
 fi
+
+mkdir  -p /app
+validate $? "Creating app directory"
+
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>> $logs_file
+validate $? "Downloading catalogue zip file"
+
+cd /app
+unzip /tmp/catalogue.zip &>> $logs_file
+validate $? "Extracting catalogue zip file"
+
+npm install &>> $logs_file
+validate $? "Installing NodeJS dependencies"
+
+sed -i "s/DOMAIN_NAME/$domain_name" catalogue.service
+cp catalogue.service /etc/systemd/system/catalogue.service
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable catalogue &>> $logs_file
+systemctl start catalogue &>> $logs_file
+validate $? "Enable and Starting catalogue service"
 
 
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
