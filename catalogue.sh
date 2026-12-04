@@ -4,6 +4,7 @@ user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
 domain_name="devopssuresh.shop"
+script_dir=$( dirname $(realpath "$0"))
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -56,8 +57,8 @@ validate $? "Extracting catalogue zip file"
 npm install &>> $logs_file
 validate $? "Installing NodeJS dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name" catalogue.service
-cp catalogue.service /etc/systemd/system/catalogue.service
+sed -i "s/DOMAIN_NAME/$domain_name" $script_dir/catalogue.service
+cp $script_dir/catalogue.service /etc/systemd/system/catalogue.service
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue &>> $logs_file
