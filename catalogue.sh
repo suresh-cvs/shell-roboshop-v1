@@ -44,6 +44,9 @@ else
 echo -e "System User roboshop already exists..${Y}SKIPPING${N}"
 fi
 
+rm -rf /app
+validate $? "Removing existing app directory"
+
 mkdir  -p /app
 validate $? "Creating app directory"
 
