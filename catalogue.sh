@@ -60,8 +60,8 @@ validate $? "Extracting catalogue zip file"
 npm install &>> $logs_file
 validate $? "Installing NodeJS dependencies"
 
-sed -i "s/DOMAIN_NAME/$domain_name" $script_dir/catalogue.service
-cp $script_dir/catalogue.service /etc/systemd/system/catalogue.service
+sed -i "s/DOMAIN_NAME/$domain_name" "$script_dir/catalogue.service"
+cp "$script_dir/catalogue.service" /etc/systemd/system/catalogue.service
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue &>> $logs_file
