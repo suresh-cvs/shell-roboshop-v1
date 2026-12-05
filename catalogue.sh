@@ -88,3 +88,4 @@ validate $? "Restarting catalogue service"
 
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
 echo "$domain_name"
+echo "$script_dir"
