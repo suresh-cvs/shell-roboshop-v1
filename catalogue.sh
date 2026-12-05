@@ -75,7 +75,10 @@ validate $? "Installing MongoDB Shell"
 
 product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2 &>> $logs_file)
 validate $? "Connecting to MongoDB for Counting products in catalogue database"
-if [ "$product_count" -eq 0 ]; then
+
+eacho "Product count is: $product_count"
+
+if [ "$product_count" -eq 0]; then
 mongosh --host "mongodb.$domain_name" </app/db/master-data.js &>> $logs_file
 validate $? "Loading Products data into catalogue database"
 else
