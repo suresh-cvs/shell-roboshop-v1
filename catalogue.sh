@@ -73,7 +73,7 @@ cp $script_dir/mongo.repo /etc/yum.repos.d/mongo.repo
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "Installing MongoDB Shell"
 
-product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2 &>> $logs_file)
+product_count=$(mongosh --host mongodb.devopssuresh.shop --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2 &>> $logs_file)
 validate $? "Connecting to MongoDB for Counting products in catalogue database"
 
 echo "Product count is: $product_count"
