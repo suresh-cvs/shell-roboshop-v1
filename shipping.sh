@@ -77,15 +77,23 @@ cp "$script_dir/cart.service" /etc/systemd/system/cart.service
 dnf install mysql -y &>> $logs_file
 validate $? "Installing MySQL client"
 
+count=$(mysql -h "mysql.devopssuresh.shop" -u root -p RoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file )
+if [ -z "$count" ] || [ "$count -eq 0 ]; then
 mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql
 validate $? "Loading shipping data"
+else
+echo -e "$(timestamp) [INFO] ====Master Data is already loaded...${Y}SKIPPING${N}"
+fi
+
+mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql
+validate $? "Creating App user"
 
 systemctl daemon-reload &>> $logs_file
-systemctl enable cart &>> $logs_file
-systemctl start cart &>> $logs_file
-validate $? "Enable and Starting cart service"
+systemctl enable shipping &>> $logs_file
+systemctl start shipping &>> $logs_file
+validate $? "Enable and Starting Shipping service"
 
-systemctl restart cart
+systemctl restart shipping
 validate $? "Restarting cart service"
 
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
