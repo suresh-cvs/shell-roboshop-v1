@@ -73,6 +73,5 @@ systemctl restart user
 validate $? "Restarting user service"
 
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
-echo "$curl http://localhost:8080/health"
 echo "$domain_name"
 echo "$script_dir"
