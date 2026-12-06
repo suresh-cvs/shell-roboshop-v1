@@ -36,6 +36,55 @@ dnf module enable maven:3.9 -y &>> $logs_file
 dnf install maven java-25-openjdk-devel -y &>> $logs_file
 validate $? "Installing Maven and Java"
 
+alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java"
+validate $? "Setting Java 25 as default"
+
+echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
+source /etc/profile.d/java.sh
+echo $JAVA_HOME
+validate $? "Setting JAVA_HOME for maven"
+
+id roboshop &>> $logs_file
+if [ $? -ne 0 ]; then
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
+validate $? "Creating Roboshop system user"
+else
+echo -e "System User roboshop already exists..${Y}SKIPPING${N}"
+fi
+
+rm -rf /app
+validate $? "Removing existing app directory"
+
+mkdir  -p /app
+validate $? "Creating app directory"
+
+curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logs_file
+validate $? "Downloading cart zip file"
+
+cd /app
+unzip /tmp/shipping.zip &>> $logs_file
+validate $? "Extracting shipping zip file"
+
+mvn clean package &>> $logs_file
+validate $? "Installing Maven dependencies"
+
+mv target/shipping.jar shipping.jar
+validate $? "Moving shipping jar file"
+
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/cart.service"
+cp "$script_dir/cart.service" /etc/systemd/system/cart.service
+
+dnf install mysql -y &>> $logs_file
+validate $? "Installing MySQL client"
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable cart &>> $logs_file
+systemctl start cart &>> $logs_file
+validate $? "Enable and Starting cart service"
+
+systemctl restart cart
+validate $? "Restarting cart service"
+
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
 echo "$domain_name"
 echo "$script_dir"
