@@ -77,6 +77,9 @@ cp "$script_dir/cart.service" /etc/systemd/system/cart.service
 dnf install mysql -y &>> $logs_file
 validate $? "Installing MySQL client"
 
+mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql
+validate $? "Loading shipping data"
+
 systemctl daemon-reload &>> $logs_file
 systemctl enable cart &>> $logs_file
 systemctl start cart &>> $logs_file
