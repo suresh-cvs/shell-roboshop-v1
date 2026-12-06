@@ -36,7 +36,6 @@ dnf module enable maven:3.9 -y &>> $logs_file
 dnf install maven java-25-openjdk-devel -y &>> $logs_file
 validate $? "Installing Maven and Java"
 
-
 echo "$(timestamp) [INFO] ====Script Completed execution====" | tee -a $logs_file
 echo "$domain_name"
 echo "$script_dir"
