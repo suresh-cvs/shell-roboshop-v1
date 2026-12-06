@@ -91,6 +91,6 @@ validate $? "Creating App user"
 systemctl daemon-reload &>> $logs_file
 systemctl enable shipping &>> $logs_file
 systemctl restart shipping
-validate $? "Restarting shipping service"
+validate $? "Starting/Restarting shipping service"
 
 echo "$(timestamp) [INFO] Script Completed execution" | tee -a $logs_file
