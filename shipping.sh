@@ -59,7 +59,7 @@ mkdir  -p /app
 validate $? "Creating app directory"
 
 curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logs_file
-validate $? "Downloading cart zip file"
+validate $? "Downloading shipping zip file"
 
 cd /app
 unzip /tmp/shipping.zip &>> $logs_file
@@ -71,8 +71,8 @@ validate $? "Installing Maven dependencies"
 mv target/shipping.jar shipping.jar
 validate $? "Moving shipping jar file"
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/cart.service"
-cp "$script_dir/cart.service" /etc/systemd/system/cart.service
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/shipping.service"
+cp "$script_dir/shipping.service" /etc/systemd/system/shipping.service
 
 dnf install mysql -y &>> $logs_file
 validate $? "Installing MySQL client"
