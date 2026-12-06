@@ -56,18 +56,18 @@ cd /app
 unzip /tmp/payment.zip &>> $logs_file
 validate $? "Extracting payment zip file"
 
-python3.14 -m venv /app/.venv
-validate $? "Creating virtual environment"
+python3.14 -m venv /app/.venv &>> $logs_file
+validate $? "Creating virtual environment
 
-/app/.venv/bin/pip install -r requirements.txt
+/app/.venv/bin/pip install -r requirements.txt &>> $logs_file
 validate $? "Installing dependencies"
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$script_dir/payment.service"
 cp "$script_dir/payment.service" /etc/systemd/system/payment.service
 
 systemctl daemon-reload
-systemctl enable payment
-systemctl restart payment
+systemctl enable payment &>> $logs_file
+systemctl restart payment &>> $logs_file
 validate $? "Starting/Restarting payment service"
 
 echo "$(timestamp) [INFO] Script Completed execution" | tee -a $logs_file
